@@ -85,6 +85,20 @@ export function Header({ nav, resources, phone, whatsappHref, promo }: HeaderPro
         condensed && 'shadow-sm',
       )}
     >
+      {phone ? (
+        <div className="bg-navy-900 text-white lg:hidden">
+          <div className="container-site flex h-9 items-center justify-center gap-4 text-[13px] font-medium">
+            <a href={phone.href} className="inline-flex items-center gap-1.5 hover:text-teal-300">
+              <Phone className="size-3.5 text-teal-300" aria-hidden />
+              {phone.display}
+            </a>
+            <span className="h-3.5 w-px bg-white/25" aria-hidden />
+            <a href={whatsappHref} className="hover:text-teal-300">
+              WhatsApp us
+            </a>
+          </div>
+        </div>
+      ) : null}
       <div
         className={cn(
           'container-site flex items-center justify-between gap-6 transition-[height] duration-220',
