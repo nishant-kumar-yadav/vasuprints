@@ -85,27 +85,13 @@ export function Header({ nav, resources, phone, whatsappHref, promo }: HeaderPro
         condensed && 'shadow-sm',
       )}
     >
-      {phone ? (
-        <div className="bg-navy-900 text-white lg:hidden">
-          <div className="container-site flex h-9 items-center justify-center gap-4 text-[13px] font-medium">
-            <a href={phone.href} className="inline-flex items-center gap-1.5 hover:text-teal-300">
-              <Phone className="size-3.5 text-teal-300" aria-hidden />
-              {phone.display}
-            </a>
-            <span className="h-3.5 w-px bg-white/25" aria-hidden />
-            <a href={whatsappHref} className="hover:text-teal-300">
-              WhatsApp us
-            </a>
-          </div>
-        </div>
-      ) : null}
       <div
         className={cn(
-          'container-site flex items-center justify-between gap-6 transition-[height] duration-220',
+          'container-site flex items-center justify-between gap-2 transition-[height] duration-220 lg:gap-6',
           condensed ? 'h-16' : 'h-16 lg:h-[76px]',
         )}
       >
-        <Logo />
+        <Logo textClassName="max-[359px]:hidden max-lg:text-[1.15rem] max-lg:min-[400px]:text-[1.3rem]" />
 
         {/* Desktop nav */}
         <nav aria-label="Main" className="hidden flex-1 items-center gap-0.5 pl-4 lg:flex xl:gap-1 xl:pl-6">
@@ -145,9 +131,9 @@ export function Header({ nav, resources, phone, whatsappHref, promo }: HeaderPro
         <div className="hidden items-center gap-3 lg:flex xl:gap-5">
           <ProductSearch nav={nav} resources={resources} />
           {phone ? (
-            <a href={phone.href} className="inline-flex items-center gap-2 text-sm font-medium text-navy-800 hover:text-teal-700">
+            <a href={phone.href} className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-sm font-medium text-navy-800 hover:text-teal-700">
               <Phone className="size-4 text-teal-700" aria-hidden />
-              {phone.display}
+              <span className="max-xl:sr-only">{phone.display}</span>
             </a>
           ) : null}
           {pathname !== '/get-a-quote' ? (
@@ -158,21 +144,29 @@ export function Header({ nav, resources, phone, whatsappHref, promo }: HeaderPro
         </div>
 
         {/* Mobile controls */}
-        <div className="flex shrink-0 items-center gap-0.5 sm:gap-1 lg:hidden">
-          <ProductSearch nav={nav} resources={resources} compact />
-          {pathname !== '/get-a-quote' ? (
-            <LinkButton href="/get-a-quote" size="sm" className="px-3 max-[374px]:px-2.5">
-              <span className="max-[374px]:hidden">Get a&nbsp;</span>Quote
-            </LinkButton>
+        <div className="flex items-center gap-1.5 min-[400px]:gap-2 lg:hidden">
+          {phone ? (
+            <a
+              href={phone.href}
+              aria-label={`Call ${phone.display}`}
+              className="inline-flex h-10 items-center gap-1 whitespace-nowrap text-[13px] font-semibold tabular-nums text-navy-900 min-[400px]:text-sm sm:gap-1.5 sm:text-[15px]"
+            >
+              <Phone className="size-4 shrink-0 text-teal-700" aria-hidden />
+              <span>
+                <span className="max-sm:hidden">+91 </span>
+                {phone.display.replace(/^\+91\s*/, '')}
+              </span>
+            </a>
           ) : null}
+          <ProductSearch nav={nav} resources={resources} compact />
           <button
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open menu"
             aria-expanded={mobileOpen}
-            className="-mr-1.5 inline-flex size-11 items-center max-[359px]:size-10 justify-center rounded-md text-navy-900 hover:bg-navy-50"
+            className="inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-navy-50 text-navy-900 hover:bg-navy-100"
           >
-            <Menu className="size-6" aria-hidden />
+            <Menu className="size-5" aria-hidden />
           </button>
         </div>
       </div>

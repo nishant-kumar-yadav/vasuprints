@@ -94,7 +94,7 @@ export function ProductSearch({ nav, resources = [], compact }: { nav: NavCatego
   return (
     <>
       {compact ? (
-        <button type="button" onClick={() => setOpen(true)} aria-label="Search products" className="inline-flex size-11 items-center max-[359px]:size-10 justify-center rounded-md text-navy-900 hover:bg-navy-50">
+        <button type="button" onClick={() => setOpen(true)} aria-label="Search products" className="inline-flex size-10 shrink-0 items-center justify-center rounded-full bg-navy-50 text-navy-900 hover:bg-navy-100">
           <Search className="size-5" aria-hidden />
         </button>
       ) : (
@@ -102,11 +102,11 @@ export function ProductSearch({ nav, resources = [], compact }: { nav: NavCatego
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Search products"
-          className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-md border border-border bg-surface px-2.5 text-sm text-text-secondary transition-colors hover:border-navy-200 hover:text-navy-900 xl:pl-3 xl:pr-2"
+          className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-md border border-border bg-surface px-2.5 text-sm text-text-secondary transition-colors hover:border-navy-200 hover:text-navy-900 min-[1400px]:pl-3 min-[1400px]:pr-2"
         >
           <Search className="size-4" aria-hidden />
-          <span className="hidden xl:inline">Search products</span>
-          <kbd className="ml-2 hidden rounded border border-border bg-white px-1.5 py-0.5 font-sans text-[11px] font-semibold text-text-muted xl:inline">/</kbd>
+          <span className="hidden min-[1400px]:inline">Search products</span>
+          <kbd className="ml-2 hidden rounded border border-border bg-white px-1.5 py-0.5 font-sans text-[11px] font-semibold text-text-muted min-[1400px]:inline">/</kbd>
         </button>
       )}
       <dialog
