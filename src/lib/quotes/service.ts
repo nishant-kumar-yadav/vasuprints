@@ -127,7 +127,7 @@ export async function notifyLead(reference: string, which: ('admin' | 'customer'
     );
   }
   if (which.includes('customer')) {
-    const wa = buildWhatsAppUrl(`Hi VasuPrint, this is about my quote request ${lead.reference}.`);
+    const wa = buildWhatsAppUrl(`Hi VasuPrint, this is about my quote request ${lead.reference} on vasuprint.com.`);
     await record('customer', () =>
       sendEmail(lead.customer.email, customerAckEmail(lead, wa), { replyTo: isSet(business.email) ? business.email : undefined }),
     );

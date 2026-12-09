@@ -22,7 +22,7 @@ export default async function ThankYouPage({ searchParams }: { searchParams: Pro
   const ref = raw && /^VP-\d{4}-\d{6}$/.test(raw) ? raw : null;
   const isMessage = (Array.isArray(sp.kind) ? sp.kind[0] : sp.kind) === 'message';
   const { categories } = await getCatalog();
-  const wa = buildWhatsAppUrl(ref ? `Hi VasuPrint, I've sent ${isMessage ? 'a message' : 'a quote request'} (${ref}).` : whatsappTexts.global);
+  const wa = buildWhatsAppUrl(ref ? `Hi VasuPrint, I've sent ${isMessage ? 'a message' : 'a quote request'} (${ref}) on vasuprint.com.` : whatsappTexts.global);
   return (
     <section className="section-y">
       <div className="container-narrow text-center">

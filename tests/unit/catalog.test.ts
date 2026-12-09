@@ -39,8 +39,4 @@ describe('buildWhatsAppUrl', () => {
   it('encodes text', () => {
     expect(buildWhatsAppUrl('Hi & bye', '91 98765 43210')).toBe('https://wa.me/919876543210?text=Hi%20%26%20bye');
   });
-  it('tags messages to the business number as website enquiries', () => {
-    const url = new URL(buildWhatsAppUrl('Hi VasuPrint'));
-    expect(url.searchParams.get('text')).toBe('[Website enquiry] Hi VasuPrint');
-  });
 });

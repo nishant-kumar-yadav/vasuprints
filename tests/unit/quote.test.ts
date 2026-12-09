@@ -56,7 +56,7 @@ describe('buildQuoteMessage', () => {
     });
     expect(msg).toBe(
       [
-        "Hi VasuPrint, I'd like a quotation.",
+        "Hi VasuPrint, I'd like a quotation (sent from vasuprint.com).",
         '• Product: Mono Carton Boxes (Packaging Boxes)',
         '• Size: 120 × 80 × 40 mm',
         '• Quantity: 5,000 boxes',

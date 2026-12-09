@@ -44,7 +44,7 @@ export default async function GuidePage({ params }: Props) {
   const catalog = await getCatalog();
   const products = g.products.map((s) => catalog.getProduct(s)).filter((p) => p !== undefined);
   const more = guidesFor(g.products, 4).filter((x) => x.slug !== g.slug).slice(0, 3);
-  const wa = buildWhatsAppUrl(`Hi VasuPrint, I read your guide "${g.title}" and have a question: `);
+  const wa = buildWhatsAppUrl(`Hi VasuPrint, I read your guide "${g.title}" on vasuprint.com and have a question: `);
   return (
     <>
       <JsonLd data={articleLd(g)} />

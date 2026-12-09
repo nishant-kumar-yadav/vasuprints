@@ -88,7 +88,7 @@ export function buildQuoteMessage({ values: v, productName, categoryName, fileNa
     : categoryName ?? 'Not sure yet';
   const phone = normalizeIndianMobile(v.phone);
   const lines: (string | false)[] = [
-    "Hi VasuPrint, I'd like a quotation.",
+    "Hi VasuPrint, I'd like a quotation (sent from vasuprint.com).",
     `• Product: ${product}`,
     !!v.size?.trim() && `• Size: ${v.size.trim()}`,
     !!v.quantity?.trim() && `• Quantity: ${v.quantity.trim()}`,

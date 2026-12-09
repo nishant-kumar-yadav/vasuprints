@@ -41,7 +41,7 @@ export default async function IndustryPage({ params }: Props) {
   const guides = i.guides.map((s) => getGuide(s)).filter((g) => g !== undefined);
   const others = allIndustries().filter((x) => x.slug !== i.slug).slice(0, 3);
   const quoteHref = `/get-a-quote?product=${picks[0]?.slug ?? ''}`;
-  const wa = buildWhatsAppUrl(`Hi VasuPrint, I'm looking for ${lc(i.name)} packaging/printing. `);
+  const wa = buildWhatsAppUrl(`Hi VasuPrint, I found you on vasuprint.com. I'm looking for ${lc(i.name)} packaging/printing. `);
   const [lead, ...rest] = i.intro;
   return (
     <>
